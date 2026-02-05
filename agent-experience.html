@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Experience | Neural AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js?v=1.1"></script>
+    <style>
+        :root {
+            --primary: #a855f7;
+            --secondary: #6366f1;
+            --accent: #38bdf8;
+            --navy: #02040a;
+            --navy-soft: #0a0f1d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--navy);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .phase {
+            display: none;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        .chat-container {
+            background: rgba(10, 15, 29, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        #header-brain {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chat-body {
+            height: 400px;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-bottom-right-radius: 4px;
+        }
+
+        .glitch {
+            animation: glitch-anim 0.3s infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-8px, 4px);
+            }
+
+            40% {
+                transform: translate(8px, -4px);
+            }
+
+            60% {
+                transform: translate(-4px, -2px);
+            }
+
+            80% {
+                transform: translate(4px, 2px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+                filter: blur(20px);
+            }
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px;
+            text-align: center;
+            color: var(--navy);
+            transform: translateY(100vh);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card.active {
+            transform: translateY(0);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin: 24px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .btn-schedule {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-top: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-schedule:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        #final-brain {
+            height: 120px;
+            margin-bottom: 24px;
+        }
+
+        /* Tab System */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 8px 16px;
+            border-radius: 999px;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 700;
+            font-family: 'Syncopate', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Demo Components */
+        .demo-window {
+            background: #fff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            color: #1e293b;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .demo-header {
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .demo-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .dot-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+
+        /* Table UI */
+        .demo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .demo-table th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 10px;
+            color: #475569;
+        }
+
+        .demo-table td {
+            padding: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .status-pill {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .status-pill.hot {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .status-pill.warm {
+            background: #fff7ed;
+            color: #f97316;
+        }
+
+        /* Dashboard UI */
+        .demo-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .stat-card {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stat-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: #64748b;
+        }
+
+        /* Support UI */
+        .demo-chat {
+            height: 200px;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-msg {
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+
+        .chat-msg.bot {
+            background: #f1f5f9;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-msg.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Dual CTA */
+        .dual-cta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn-demo-toggle {
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-demo-toggle:hover {
+            background: rgba(168, 85, 247, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-schedule-small {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .btn-schedule-small:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <div id="mini-brain-logo"></div>
+                <span class="logo">Neural AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                <li><a href="agents.html" data-i18n="nav-agents">Agents</a></li>
+                <li><a href="index.html#community" data-i18n="nav-community">Community</a></li>
+                <li><a href="https://wa.me/201515167035" target="_blank" class="btn-primary" data-i18n="nav-book">Book a
+                        Demo</a></li>
+                <li><button id="lang-toggle" class="lang-toggle">العربية</button></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+    <div id="warp-container"></div>
+
+    <div class="container">
+        <div id="phase-chat" class="phase chat-container active">
+            <div class="chat-header">
+                <div id="header-brain"></div>
+                <div>
+                    <h2 id="agent-title-header"
+                        style="font-family: 'Syncopate'; margin: 0; font-size: 18px; letter-spacing: -1px;">AI AGENT
+                    </h2>
+                    <span id="agent-subtitle-header" style="font-size: 12px; opacity: 0.8;">Expert Interaction</span>
+                </div>
+            </div>
+            <div id="chat-messages" class="chat-body"></div>
+        </div>
+
+        <div id="phase-loading" class="phase">
+            <div id="loading-card" class="glass-card">
+                <div id="loading-brain" style="height: 100px; margin-bottom: 20px;"></div>
+                <h3 id="loading-title" style="font-family: 'Syncopate'; color: var(--primary); font-size: 20px;">
+                    INITIALIZING AGENT</h3>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" style="font-weight: 700; color: #64748b;">0% Complete</p>
+            </div>
+        </div>
+
+        <div id="phase-card" class="phase">
+            <div id="final-card" class="glass-card">
+                <div id="final-brain"></div>
+                <h2 id="final-title" style="font-family: 'Syncopate'; margin-bottom: 12px;">AGENT REVEAL</h2>
+                <p id="final-description" style="color: #64748b; font-size: 14px; margin-bottom: 24px;">Custom
+                    performance metrics for your enterprise.</p>
+
+                <div class="tabs">
+                    <button id="btn-tab-details" class="tab-btn active" onclick="switchTab('details')">Details</button>
+                    <button id="btn-tab-demo" class="tab-btn" onclick="switchTab('demo')">Live Demo</button>
+                </div>
+
+                <div id="tab-details" class="tab-content active">
+                    <div id="final-features"
+                        style="text-align: left; background: rgba(0,0,0,0.03); padding: 20px; border-radius: 20px;">
+                        <!-- Features injected here -->
+                    </div>
+                </div>
+
+                <div id="tab-demo" class="tab-content">
+                    <div id="demo-container" class="demo-window">
+                        <!-- Demo UI injected here -->
+                    </div>
+                </div>
+
+                <div class="dual-cta">
+                    <button class="btn-demo-toggle" id="cta-view-demo" onclick="switchTab('demo')">View Live
+                        Demo</button>
+                    <a href="https://wa.me/201515167035" class="btn-schedule-small">Schedule Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const config = {
+            crm: {
+                title: "CRM AGENT",
+                subtitle: "Data & Lead Intelligence",
+                loading: "SYNCING DATABASE",
+                finalTitle: "CRM AUTOMATION",
+                description: "Boost your sales pipeline with automated lead qualification and follow-ups.",
+                features: ["✨ Lead Scoring & Tagging", "⚡ CRM System Integration", "⭐ Automated Follow-up Logic"],
+                chat: [
+                    { role: 'bot', text: "Hello! I'm your CRM Intelligence Agent. Ready to clean up your pipeline?" },
+                    { role: 'user', text: "I have 1000s of cold leads I can't manage manually." },
+                    { role: 'bot', text: "I'll qualify them instantly based on your criteria and sync them to your CRM." },
+                    { role: 'user', text: "Start the lead orchestration!" }
+                ]
+            },
+            support: {
+                title: "SUPPORT EXPERT",
+                subtitle: "24/7 Customer Success",
+                loading: "TRAINING ON KNOWLEDGE BASE",
+                finalTitle: "SUPPORT AUTOMATION",
+                description: "Deflect up to 80% of routine tickets while maintaining human-like empathy.",
+                features: ["✨ Multi-channel Support", "⚡ Instant Resolution", "⭐ Seamless Human Handoff"],
+                chat: [
+                    { role: 'bot', text: "Hi! I'm your Support Expert. I've read your documentation." },
+                    { role: 'user', text: "Can you handle complex refund queries?" },
+                    { role: 'bot', text: "Yes, I follow your exact protocol and only escalate when necessary." },
+                    { role: 'user', text: "Deploy the support brain!" }
+                ]
+            },
+            sales: {
+                title: "SALES AUTOMATION",
+                subtitle: "Revenue Acceleration",
+                loading: "OPTIMIZING PIPELINE",
+                finalTitle: "SALES AGENT",
+                description: "Automate your outbound and inbound sales with context-aware responses.",
+                features: ["✨ Calendar Integration", "⚡ Objection Handling", "⭐ Personalized Outreach"],
+                chat: [
+                    { role: 'bot', text: "Hey! I'm the Sales Automation Agent. Let's close some deals." },
+                    { role: 'user', text: "I need to book more meetings with CTOs." },
+                    { role: 'bot', text: "I'll personalize the outreach and handle the scheduling for you." },
+                    { role: 'user', text: "Scale my outreach!" }
+                ]
+            },
+            data: {
+                title: "DATA ANALYST",
+                subtitle: "Actionable Insights",
+                loading: "PROCESSING RAW DATA",
+                finalTitle: "AI DATA ANALYST",
+                description: "Turn your raw data into clear, actionable business strategies in seconds.",
+                features: ["✨ Predictive Analytics", "⚡ Custom Dashboarding", "⭐ Automated Reporting"],
+                chat: [
+                    { role: 'bot', text: "Greetings! I'm your Data Analyst AI. Feed me your datasets." },
+                    { role: 'user', text: "What was our highest growth channel last month?" },
+                    { role: 'bot', text: "Organic search increased by 45%. I've identified the key drivers." },
+                    { role: 'user', text: "Generate the full audit!" }
+                ]
+            },
+            whatsapp: {
+                title: "WHATSAPP AGENT",
+                subtitle: "Conversational Sales",
+                loading: "ESTABLISHING SECURE CONNECTION",
+                finalTitle: "WHATSAPP AUTOMATION",
+                description: "Engage customers 24/7 on the world's most popular messaging app.",
+                features: ["✨ 24/7 Intelligent Chat", "⚡ Lead Acquisition Flow", "⭐ WhatsApp API Integration"],
+                chat: [
+                    { role: 'bot', text: "Hello! I'm your WhatsApp Automation Agent. Ready to scale your sales?" },
+                    { role: 'user', text: "How do you handle customer inquiries at 3 AM?" },
+                    { role: 'bot', text: "I respond instantly with natural language, qualifying the lead before you wake up." },
+                    { role: 'user', text: "Connect my business!" }
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const type = params.get('type') || 'crm';
+        const agent = config[type];
+
+        // Apply config
+        document.getElementById('agent-title-header').textContent = agent.title;
+        document.getElementById('agent-subtitle-header').textContent = agent.subtitle;
+        document.getElementById('loading-title').textContent = agent.loading;
+        document.getElementById('final-title').textContent = agent.finalTitle;
+        document.getElementById('final-description').textContent = agent.description;
+        const featureContainer = document.getElementById('final-features');
+        agent.features.forEach(f => {
+            const div = document.createElement('div');
+            div.style.marginBottom = '12px';
+            div.style.display = 'flex';
+            div.style.alignItems = 'center';
+            div.style.gap = '12px';
+            const icon = f.split(' ')[0];
+            const text = f.split(' ').slice(1).join(' ');
+            div.innerHTML = `<span style="color: var(--primary);">${icon}</span><span style="font-size: 14px; font-weight: 600;">${text}</span>`;
+            featureContainer.appendChild(div);
+        });
+
+        // --- Three.js & Sequence (adapted from consulting.html) ---
+        function initBrain(elementId, color = 0xa855f7) {
+            const container = document.getElementById(elementId);
+            if (!container) return;
+            const width = container.offsetWidth || 100;
+            const height = container.offsetHeight || 100;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            container.appendChild(renderer.domElement);
+            camera.position.z = 15;
+            const points = [];
+            for (let i = 0; i < 100; i++) {
+                const phi = Math.random() * Math.PI * 2;
+                const theta = Math.acos(2 * Math.random() - 1);
+                let r = 5 + Math.random() * 2;
+                points.push(new THREE.Vector3(r * Math.sin(theta) * Math.cos(phi), r * Math.sin(theta) * Math.sin(phi), r * Math.cos(theta)));
+            }
+            const geom = new THREE.BufferGeometry().setFromPoints(points);
+            const mat = new THREE.PointsMaterial({ color, size: 0.5, transparent: true, opacity: 0.8 });
+            const system = new THREE.Points(geom, mat);
+            scene.add(system);
+            const lineIndices = [];
+            for (let i = 0; i < 100; i++) {
+                for (let j = i + 1; j < 100; j++) {
+                    if (points[i].distanceTo(points[j]) < 4) lineIndices.push(i, j);
+                }
+            }
+            const lGeom = new THREE.BufferGeometry().setFromPoints(points).setIndex(lineIndices);
+            const lMat = new THREE.LineBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.3 });
+            const lSystem = new THREE.LineSegments(lGeom, lMat);
+            scene.add(lSystem);
+            function animate() { requestAnimationFrame(animate); system.rotation.y += 0.02; lSystem.rotation.y += 0.02; renderer.render(scene, camera); }
+            animate();
+        }
+
+        async function startSequence() {
+            const chatBody = document.getElementById('chat-messages');
+            const chatContainer = document.getElementById('phase-chat');
+            for (const msg of agent.chat) {
+                await new Promise(r => setTimeout(r, 1200));
+                const div = document.createElement('div');
+                div.className = `message ${msg.role}`;
+                div.textContent = msg.text;
+                chatBody.appendChild(div);
+                setTimeout(() => div.classList.add('visible'), 50);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+            await new Promise(r => setTimeout(r, 1500));
+            chatContainer.classList.add('glitch');
+            await new Promise(r => setTimeout(r, 600));
+            chatContainer.classList.remove('glitch');
+            chatContainer.style.animation = 'explode 0.8s forwards';
+            initExplosion();
+            await new Promise(r => setTimeout(r, 800));
+            chatContainer.style.display = 'none';
+            document.getElementById('phase-loading').classList.add('active');
+            initBrain('loading-brain');
+            await new Promise(r => setTimeout(r, 100));
+            document.getElementById('loading-card').classList.add('active');
+            let progress = 0;
+            const fill = document.getElementById('progress-fill');
+            const text = document.getElementById('progress-text');
+            while (progress < 100) {
+                progress += Math.random() * 8;
+                if (progress > 100) progress = 100;
+                fill.style.width = `${progress}%`;
+                text.textContent = `${Math.floor(progress)}% Complete`;
+                await new Promise(r => setTimeout(r, 80));
+            }
+            await new Promise(r => setTimeout(r, 800));
+            document.getElementById('loading-card').classList.remove('active');
+            await new Promise(r => setTimeout(r, 600));
+            document.getElementById('phase-loading').style.display = 'none';
+            document.getElementById('phase-card').classList.add('active');
+            initBrain('final-brain', 0x6366f1);
+            setTimeout(() => { document.getElementById('final-card').classList.add('active'); }, 100);
+
+            // Populate Demo
+            renderDemo();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            document.getElementById(`btn-tab-${tab}`).classList.add('active');
+
+            if (tab === 'demo') {
+                document.getElementById('cta-view-demo').style.display = 'none';
+            } else {
+                document.getElementById('cta-view-demo').style.display = 'block';
+            }
+        }
+
+        function renderDemo() {
+            const container = document.getElementById('demo-container');
+            let html = `
+                <div class="demo-header">
+                    <span class="demo-title">${agent.title} REAL-TIME DEMO</span>
+                    <div class="dot-group">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            `;
+
+            if (type === 'crm') {
+                html += `
+                    <table class="demo-table">
+                        <thead>
+                            <tr><th>Contact</th><th>Score</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Alex Rivers (CTO)</td><td>98/100</td><td><span class="status-pill hot">Hot Lead</span></td></tr>
+                            <tr><td>Sarah Chen (VP)</td><td>82/100</td><td><span class="status-pill warm">Warm</span></td></tr>
+                            <tr><td>Marcus Bell (Dir)</td><td>91/100</td><td><span class="status-pill hot">Hot Lead</span></td></tr>
+                        </tbody>
+                    </table>
+                `;
+            } else if (type === 'sales') {
+                html += `
+                    <div class="demo-stats">
+                        <div class="stat-card"><div class="stat-label">Outreach</div><div class="stat-val">2.4k</div></div>
+                        <div class="stat-card"><div class="stat-label">Meetings</div><div class="stat-val">42</div></div>
+                        <div class="stat-card"><div class="stat-label">Conversion</div><div class="stat-val">12.5%</div></div>
+                        <div class="stat-card"><div class="stat-label">Pipeline</div><div class="stat-val">$180k</div></div>
+                    </div>
+                `;
+            } else if (type === 'support') {
+                html += `
+                    <div class="demo-chat">
+                        <div class="chat-msg user">I can't find my API key in the dashboard.</div>
+                        <div class="chat-msg bot">Hi! I can help with that. Go to Settings > Integration > Keys. Would you like me to send a direct link?</div>
+                        <div class="chat-msg user">Yes please.</div>
+                    </div>
+                `;
+            } else if (type === 'data') {
+                html += `
+                    <div class="demo-stats">
+                        <div class="stat-card" style="grid-column: span 2;">
+                            <div class="stat-label">Growth Analysis</div>
+                            <div style="height: 60px; display: flex; align-items: flex-end; gap: 4px; margin-top: 8px;">
+                                <div style="flex:1; background:var(--primary); height:30%;"></div>
+                                <div style="flex:1; background:var(--primary); height:50%;"></div>
+                                <div style="flex:1; background:var(--primary); height:40%;"></div>
+                                <div style="flex:1; background:var(--primary); height:80%;"></div>
+                                <div style="flex:1; background:var(--secondary); height:100%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card"><div class="stat-label">Accuracy</div><div class="stat-val">99.2%</div></div>
+                        <div class="stat-card"><div class="stat-label">Insights</div><div class="stat-val">14/hr</div></div>
+                    </div>
+                `;
+            } else if (type === 'whatsapp') {
+                html += `
+                    <div class="demo-chat">
+                        <div class="chat-msg bot" style="background:#dcf8c6;">Hi there! Welcome to our store. How can I help you today?</div>
+                        <div class="chat-msg user">Do you have the new AI Headphones in stock?</div>
+                        <div class="chat-msg bot" style="background:#dcf8c6;">Yes, we do! Would you like me to send you the product details and a checkout link?</div>
+                        <div class="chat-msg user">Yes, please.</div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function initExplosion() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({ x: canvas.width / 2, y: canvas.height / 2, vx: (Math.random() - 0.5) * 25, vy: (Math.random() - 0.5) * 25, size: Math.random() * 4 + 2, color: Math.random() > 0.5 ? '#a855f7' : '#6366f1', alpha: 1 });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => { p.x += p.vx; p.y += p.vy; p.alpha -= 0.025; ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); if (p.alpha <= 0) particles.splice(i, 1); });
+                if (particles.length > 0) requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.onload = () => { initBrain('header-brain', 0xffffff); startSequence(); };
+    </script>
+</body>
+
+</html>

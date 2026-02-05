@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agents Gallery | Neural AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <div id="three-container"></div>
+    <div class="glow-bg"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <div id="mini-brain-logo"></div>
+                <span class="logo">Neural AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+                <li><a href="agents.html" class="active" data-i18n="nav-agents">Agents</a></li>
+                <li><a href="index.html#community" data-i18n="nav-community">Community</a></li>
+                <li><a href="https://wa.me/201515167035" target="_blank" class="btn-primary" data-i18n="nav-book">Book a
+                        Demo</a></li>
+                <li><button id="lang-toggle" class="lang-toggle">العربية</button></li>
+            </ul>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1 class="glow-text" data-i18n="gallery-title">Neural Agent Gallery</h1>
+            <p class="hero-subtext" data-i18n="gallery-subtext">Explore our specialized AI agents designed for seamless
+                integration and 24/7
+                efficiency.</p>
+
+            <div class="gallery-grid">
+                <a href="consulting.html" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/consulting.png" alt="Agent Consulting Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="consulting-title">Agent Consulting</h3>
+                        <p data-i18n="consulting-desc">Direct access to world-class experts to build, deploy and audit
+                            your AI agents.</p>
+                        <span class="btn-primary" data-i18n="learn-more">Learn More</span>
+                    </div>
+                </a>
+                <div class="agent-card" id="whatsapp-agent-card" style="cursor: pointer;">
+                    <div class="agent-image">
+                        <img src="assets/agents/whatsapp.png" alt="WhatsApp Agent Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-whatsapp">WhatsApp Agent</h3>
+                        <p data-i18n="agent-whatsapp-desc">Automate customer communication and sales directly on
+                            WhatsApp with natural language processing.</p>
+                        <a href="https://wa.me/201515167035" class="btn-primary" data-i18n="nav-book">Book a Demo</a>
+                    </div>
+                </div>
+
+                <a href="agent-experience.html?type=crm" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/crm.png" alt="CRM Intelligent Agent Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-crm">CRM Intelligent Agent</h3>
+                        <p data-i18n="agent-crm-desc">Automatically sync leads, update records, and provide insights
+                            across your entire CRM suite.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=support" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/support.png" alt="Support Expert Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-support">Support Expert</h3>
+                        <p data-i18n="agent-support-desc">A multimodal agent capable of resolving complex technical
+                            issues and handling attachments.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=sales" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/sales.png" alt="Sales Automation Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-sales">Sales Automation</h3>
+                        <p data-i18n="agent-sales-desc">Lead qualification and appointment setting agent that works
+                            across email and web platforms.
+                        </p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+
+                <a href="agent-experience.html?type=data" class="agent-card">
+                    <div class="agent-image">
+                        <img src="assets/agents/data.png" alt="Data Analyst AI Logo">
+                    </div>
+                    <div class="agent-info">
+                        <h3 data-i18n="agent-data">Data Analyst AI</h3>
+                        <p data-i18n="agent-data-desc">Transform raw enterprise data into actionable visual insights and
+                            reports in seconds.</p>
+                        <span class="btn-primary" data-i18n="view-demo">View Demo</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Neural AI Agency. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- WhatsApp Agent Modal -->
+    <div id="whatsapp-modal" class="modal-backdrop">
+        <div class="whatsapp-chat-window">
+            <div class="whatsapp-header">
+                <div class="agent-avatar-status">
+                    <div class="agent-avatar">
+                        <img src="assets/agents/whatsapp.png" alt="Agent">
+                        <span class="status-indicator"></span>
+                    </div>
+                    <div class="agent-info-header">
+                        <span class="agent-name">WhatsApp Agent</span>
+                        <span class="agent-status">Online</span>
+                    </div>
+                </div>
+                <button id="close-whatsapp-modal" class="close-btn">&times;</button>
+            </div>
+
+            <div id="whatsapp-chat-area" class="whatsapp-chat-area">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <div class="whatsapp-input-area">
+                <div class="voice-waveform" id="voice-waveform">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="input-placeholder">Type a message...</div>
+                <div class="whatsapp-actions">
+                    <button id="mute-toggle" class="action-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path
+                                d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                        </svg>
+                    </button>
+                    <button class="send-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=1.1"></script>
+</body>
+
+</html>

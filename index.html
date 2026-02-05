@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural AI | Custom AI Agents & Solutions</title>
+  <meta name="description"
+    content="Neural AI Agency builds custom AI agents that work 24/7/365. Leading the industry in AI agent developer tools, observability, and expertise.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&family=Syncopate:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script src="translations.js"></script>
+</head>
+
+<body>
+  <div id="three-container"></div>
+  <div class="glow-bg"></div>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-wrapper">
+        <div id="mini-brain-logo"></div>
+        <span class="logo">Neural AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav-home">Home</a></li>
+        <li><a href="agents.html" data-i18n="nav-agents">Agents</a></li>
+        <li><a href="index.html#community" data-i18n="nav-community">Community</a></li>
+        <li><a href="https://wa.me/201515167035" target="_blank" class="btn-primary" data-i18n="nav-book">Book a
+            Demo</a></li>
+        <li><button id="lang-toggle" class="lang-toggle">العربية</button></li>
+      </ul>
+      <div class="mobile-menu-toggle">
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <a href="#" class="announcement-bar">
+        <span class="badge" data-i18n="new">New</span>
+        <span class="text" data-i18n="announcement">Neural AI raises $2.6M to scale enterprise agents</span>
+        <span class="arrow">→</span>
+      </a>
+      <h1 class="glow-text" data-i18n="hero-title">Neural AI Builds Custom AI Agents That Work 24/7/365.</h1>
+      <p class="hero-subtext" data-i18n="hero-subtext">Neural AI has helped hundreds of companies build AI Agents that
+        cut costs, boost revenue,
+        and streamline processes.</p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/201515167035" target="_blank" class="btn-primary-large" data-i18n="cta-book">Book a
+          Demo</a>
+      </div>
+
+      <div class="hero-grid single-card">
+        <a href="consulting.html" class="feature-card featured">
+          <div class="feature-card-image">
+            <img src="assets/agents/consulting.png" alt="Agent Consulting Logo">
+          </div>
+          <div class="feature-card-content">
+            <h3 data-i18n="consulting-title">Agent Consulting</h3>
+            <p data-i18n="consulting-desc">We help startups and enterprises build safe and reliable AI agents.</p>
+            <span class="card-link" data-i18n="consulting-link">Learn More →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="info-section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="info-title">Automate Workflows in Weeks Not Quarters</h2>
+      <div class="info-text">
+        <p data-i18n="info-text-1">Since 2023, Neural AI has built and reviewed hundreds of custom AI Agents for
+          startups and Fortune 500s.</p>
+        <p data-i18n="info-text-2">Neural AI helps clients quickly prototype and productionize AI Agents that are safe
+          and provide a positive
+          ROI. Neural AI is the world's leading AI Agent consulting firm.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="container">
+      <p class="trust-label" data-i18n="trust-label">Trusted by ambitious builders from</p>
+      <div class="logo-grid">
+        <div class="logo-item">OpenCloud</div>
+        <div class="logo-item">Vertex AI</div>
+        <div class="logo-item">ScaleOps</div>
+        <div class="logo-item">NeuralNet</div>
+        <div class="logo-item">DeepLogic</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hiring-cta">
+    <div class="container">
+      <h2 class="glow-text" data-i18n="hiring-title">Send us a job posting and we will build a custom agent for it.</h2>
+      <p data-i18n="hiring-subtext">Instead of an employee working 40 hours per week, Neural AI will build your team a
+        custom AI Agent that works
+        24/7/365.</p>
+
+      <div class="newsletter-box">
+        <h4 data-i18n="newsletter-title">Stay updated</h4>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Email address" data-i18n-attr="placeholder:newsletter-placeholder" required>
+          <button type="submit" data-i18n="newsletter-button">Subscribe</button>
+        </form>
+        <p class="privacy-note" data-i18n="privacy-note">By subscribing, you're accepting our terms and privacy
+          statement.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h5 data-i18n="footer-general">General</h5>
+          <ul>
+            <li><a href="#" data-i18n="footer-blog">Blog</a></li>
+            <li><a href="#" data-i18n="footer-docs">Documentation</a></li>
+            <li><a href="agents.html" data-i18n="footer-all-agents">View All Agents</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="footer-company">Company</h5>
+          <ul>
+            <li><a href="https://wa.me/201515167035" target="_blank" data-i18n="nav-book">Book a Demo</a></li>
+            <li><a href="#" data-i18n="footer-partners">Partners</a></li>
+            <li><a href="#" data-i18n="footer-dashboard">Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="copyright">&copy; 2026 Neural AI Agency. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner">
+    <div class="container banner-content">
+      <p><span data-i18n="cookie-text">We use cookies to ensure you get the best experience on our website. By clicking
+          "Accept", you agree to our use
+          of cookies.</span> <a href="#" data-i18n="cookie-learn">Learn more.</a></p>
+      <button id="accept-cookies" data-i18n="cookie-accept">Accept</button>
+    </div>
+  </div>
+
+  <div id="chat-widget" class="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+      </svg>
+    </button>
+    <div id="chat-window" class="chat-window hidden">
+      <div class="chat-header">
+        <span data-i18n="chat-header">Neural Support</span>
+        <button id="chat-close" class="chat-close">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="message bot" data-i18n="chat-bot-msg">How can I help you today?</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message..."
+          data-i18n-attr="placeholder:chat-placeholder">
+        <button id="chat-send" class="chat-send" data-i18n="chat-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="translations.js"></script>
+  <script src="script.js?v=1.1"></script>
+</body>
+
+</html>
